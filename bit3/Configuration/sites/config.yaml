@@ -1,9 +1,14 @@
-base: /
+base: 'https://comune.bibbona.li.it/'
+errorHandling:
+  -
+    errorCode: 404
+    errorHandler: Page
+    errorContentSource: 't3://page?uid=975'
 languages:
   -
     title: Italiano
     enabled: true
-    base: /
+    base: 'https://comune.bibbona.li.it/'
     typo3Language: it
     locale: it_IT.UTF-8
     iso-639-1: it
@@ -12,6 +17,7 @@ languages:
     direction: ltr
     flag: it
     languageId: 0
+    websiteTitle: ''
 rootPageId: 872
 routeEnhancers:
   NewsPlugin:
@@ -27,6 +33,8 @@ routeEnhancers:
       - 1322
       - 1323
       - 1324
+      - 1380
+      - 1781
     extension: News
     plugin: Pi1
     routes:
@@ -56,4 +64,9 @@ routeEnhancers:
         type: PersistedAliasMapper
         tableName: tx_news_domain_model_news
         routeFieldName: path_segment
+routes:
+  -
+    route: my-route
+    type: uri
+    source: 't3://page?uid=1331'
 websiteTitle: 'Comune di Bibbona'

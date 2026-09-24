@@ -11,21 +11,23 @@ page {
         og:title =
         og:title {
             attribute = property
-            field = title
+            field = og_title // seo_title // title
             replace = 1
         }
         og:site_name =
         og:site_name {
             attribute = property
-            data = TSFE:tmpl|setup|sitetitle
+            data = site:websiteTitle
         }
         og:description =
         og:description {
             attribute = property
-            field = description
+            field = og_description // description
+            replace = 1
         }
         og:image {
             attribute = property
+            stdWrap.if.isFalse.field = og_image
             stdWrap.cObject = FILES
             stdWrap.cObject {
                 references {
@@ -43,11 +45,7 @@ page {
                             height = 292
                         }
                         stdWrap {
-                            typolink {
-                                parameter.data = TSFE:lastImgResourceInfo|3
-                                returnLast = url
-                                forceAbsoluteUrl = 1
-                            }
+                            dataWrap = {getIndpEnv:TYPO3_REQUEST_HOST}|
                         }
                     }
                 }
@@ -58,7 +56,6 @@ page {
             attribute = property
             data = getIndpEnv:TYPO3_REQUEST_URL
         }
-        og:url.attribute = property
         og:locale = it_IT
         og:locale.attribute = property
         refresh.attribute = http-equiv

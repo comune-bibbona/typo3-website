@@ -1,0 +1,20 @@
+plugin.tx_seo.config.xmlSitemap.sitemaps.news {
+    provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
+    config {
+        excludedTypes = 1,2
+        sortField = datetime
+        lastModifiedField = tstamp
+        pid = {$containers.id_folder_news}
+        recursive = 3
+        url {
+            pageId = {$pages.id_news_detail}
+            fieldToParameterMap {
+                uid = tx_news_pi1[news]
+            }
+            additionalGetParameters {
+                tx_news_pi1.controller = News
+                tx_news_pi1.action = detail
+            }
+        }
+    }
+}

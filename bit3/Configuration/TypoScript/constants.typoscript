@@ -74,6 +74,8 @@ pages {
     id_search =
     # cat=Site/pages/15; type=int; label= Id della pagina Piano Miglioramento del Sito
     id_miglioramento =
+    #cat=Site/pages/16; type=int; label= Id della pagina Dettaglio News principale
+    id_news_detail =
 }
 
 containers {

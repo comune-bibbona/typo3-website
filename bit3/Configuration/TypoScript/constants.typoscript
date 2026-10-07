@@ -76,6 +76,18 @@ pages {
     id_miglioramento =
     #cat=Site/pages/16; type=int; label= Id della pagina Dettaglio News principale
     id_news_detail =
+    # cat=Site/pages/17; type=int; label= Id della pagina Dettaglio Finanza di Progetto
+    id_finanza_progetto_detail = 1781
+    # cat=Site/pages/18; type=int; label= Id della pagina Dettaglio Avvisi Pubblici
+    id_avvisi_pubblici_detail = 1135
+    # cat=Site/pages/19; type=int; label= Id della pagina Dettaglio Bandi di Gara
+    id_bandi_gara_detail = 562
+    # cat=Site/pages/20; type=int; label= Id della pagina Dettaglio Avvisi di Aggiudicazione
+    id_avvisi_aggiudicazione_detail = 616
+    # cat=Site/pages/21; type=int; label= Id della pagina Dettaglio Bandi e Avvisi
+    id_bandi_avvisi_detail = 642
+    # cat=Site/pages/22; type=int; label= Id della pagina Dettaglio Risultati Bandi
+    id_risultati_bandi_detail = 646
 }
 
 containers {
@@ -83,6 +95,18 @@ containers {
     id_folder_news =
     # cat=Site/containers/2; type=int; label= Id della folder contenitore degli utenti
     id_folder_users =
+    # cat=Site/containers/3; type=int; label= Id della folder contenitore Finanza di Progetto
+    id_folder_finanza_progetto =
+    # cat=Site/containers/4; type=int; label= Id della folder contenitore Avvisi Pubblici
+    id_folder_avvisi_pubblici =
+    # cat=Site/containers/5; type=int; label= Id della folder contenitore Bandi di Gara
+    id_folder_bandi_gara =
+    # cat=Site/containers/6; type=int; label= Id della folder contenitore Avvisi di Aggiudicazione
+    id_folder_avvisi_aggiudicazione =
+    # cat=Site/containers/7; type=int; label= Id della folder contenitore Bandi e Avvisi
+    id_folder_bandi_avvisi =
+    # cat=Site/containers/8; type=int; label= Id della folder contenitore Risultati Bandi (stessa folder di Bandi e Avvisi)
+    id_folder_risultati_bandi =
 }
 
 category {
@@ -92,6 +116,13 @@ category {
     id_document =
     # cat=Site/category/3; type=int; label= Id della categoria Luoghi
     id_place =
+}
+
+categories {
+    # cat=Site/categories/1; type=int; label= Id della categoria Bandi (usata per filtrare bandi-avvisi/risultati-bandi)
+    id_bandi =
+    # cat=Site/categories/2; type=int; label= Id della categoria Risultati (usata per filtrare bandi-avvisi/risultati-bandi)
+    id_risultati =
 }
 
 servizi {

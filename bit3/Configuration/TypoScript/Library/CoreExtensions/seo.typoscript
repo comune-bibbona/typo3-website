@@ -1,3 +1,7 @@
+plugin.tx_seo.config.xmlSitemap.sitemaps.pages.config {
+    excludePagesRecursive = 562, 616, 642, 646, 884, 1119, 1120, 1135, 1321, 1322, 1323, 1324, 1373, 1374, 1375, 1376, 1379, 1380, 1389, 1777, 1781
+}
+
 plugin.tx_seo.config.xmlSitemap.sitemaps.news {
     provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
     config {
@@ -8,6 +12,134 @@ plugin.tx_seo.config.xmlSitemap.sitemaps.news {
         recursive = 3
         url {
             pageId = {$pages.id_news_detail}
+            fieldToParameterMap {
+                uid = tx_news_pi1[news]
+            }
+            additionalGetParameters {
+                tx_news_pi1.controller = News
+                tx_news_pi1.action = detail
+            }
+        }
+    }
+}
+
+plugin.tx_seo.config.xmlSitemap.sitemaps.finanza-progetto {
+    provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
+    config {
+        excludedTypes = 1,2
+        sortField = datetime
+        lastModifiedField = tstamp
+        pid = {$containers.id_folder_finanza_progetto}
+        recursive = 3
+        url {
+            pageId = {$pages.id_finanza_progetto_detail}
+            fieldToParameterMap {
+                uid = tx_news_pi1[news]
+            }
+            additionalGetParameters {
+                tx_news_pi1.controller = News
+                tx_news_pi1.action = detail
+            }
+        }
+    }
+}
+
+plugin.tx_seo.config.xmlSitemap.sitemaps.avvisi-pubblici {
+    provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
+    config {
+        excludedTypes = 1,2
+        sortField = datetime
+        lastModifiedField = tstamp
+        pid = {$containers.id_folder_avvisi_pubblici}
+        recursive = 3
+        url {
+            pageId = {$pages.id_avvisi_pubblici_detail}
+            fieldToParameterMap {
+                uid = tx_news_pi1[news]
+            }
+            additionalGetParameters {
+                tx_news_pi1.controller = News
+                tx_news_pi1.action = detail
+            }
+        }
+    }
+}
+
+plugin.tx_seo.config.xmlSitemap.sitemaps.bandi-gara {
+    provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
+    config {
+        excludedTypes = 1,2
+        sortField = datetime
+        lastModifiedField = tstamp
+        pid = {$containers.id_folder_bandi_gara}
+        recursive = 3
+        url {
+            pageId = {$pages.id_bandi_gara_detail}
+            fieldToParameterMap {
+                uid = tx_news_pi1[news]
+            }
+            additionalGetParameters {
+                tx_news_pi1.controller = News
+                tx_news_pi1.action = detail
+            }
+        }
+    }
+}
+
+plugin.tx_seo.config.xmlSitemap.sitemaps.avvisi-aggiudicazione {
+    provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
+    config {
+        excludedTypes = 1,2
+        sortField = datetime
+        lastModifiedField = tstamp
+        pid = {$containers.id_folder_avvisi_aggiudicazione}
+        recursive = 3
+        url {
+            pageId = {$pages.id_avvisi_aggiudicazione_detail}
+            fieldToParameterMap {
+                uid = tx_news_pi1[news]
+            }
+            additionalGetParameters {
+                tx_news_pi1.controller = News
+                tx_news_pi1.action = detail
+            }
+        }
+    }
+}
+
+plugin.tx_seo.config.xmlSitemap.sitemaps.bandi-avvisi {
+    provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
+    config {
+        excludedTypes = 1,2
+        sortField = datetime
+        lastModifiedField = tstamp
+        pid = {$containers.id_folder_bandi_avvisi}
+        recursive = 3
+        additionalWhere = uid IN (SELECT uid_foreign FROM sys_category_record_mm WHERE uid_local = {$categories.id_bandi} AND tablenames = 'tx_news_domain_model_news' AND fieldname = 'categories') AND uid NOT IN (SELECT uid_foreign FROM sys_category_record_mm WHERE uid_local = {$categories.id_risultati} AND tablenames = 'tx_news_domain_model_news' AND fieldname = 'categories')
+        url {
+            pageId = {$pages.id_bandi_avvisi_detail}
+            fieldToParameterMap {
+                uid = tx_news_pi1[news]
+            }
+            additionalGetParameters {
+                tx_news_pi1.controller = News
+                tx_news_pi1.action = detail
+            }
+        }
+    }
+}
+
+plugin.tx_seo.config.xmlSitemap.sitemaps.risultati-bandi {
+    provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
+    config {
+        excludedTypes = 1,2
+        sortField = datetime
+        lastModifiedField = tstamp
+        pid = {$containers.id_folder_risultati_bandi}
+        recursive = 3
+        additionalWhere = uid IN (SELECT uid_foreign FROM sys_category_record_mm WHERE uid_local = {$categories.id_bandi} AND tablenames = 'tx_news_domain_model_news' AND fieldname = 'categories') AND uid IN (SELECT uid_foreign FROM sys_category_record_mm WHERE uid_local = {$categories.id_risultati} AND tablenames = 'tx_news_domain_model_news' AND fieldname = 'categories')
+        url {
+            pageId = {$pages.id_risultati_bandi_detail}
             fieldToParameterMap {
                 uid = tx_news_pi1[news]
             }

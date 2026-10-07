@@ -12,7 +12,10 @@
                                     <img class="icon" src="{settings.testata.logo_istituzione}" alt="{settings.testata.nome_istituzione}" width="82" height="82" />
                                 </f:if>
                                 <div class="it-brand-text">
-                                    <div class="it-brand-title">{settings.testata.nome_istituzione}</div>
+                                    <f:if condition="{data.is_siteroot}">
+                                        <f:then><h1 class="it-brand-title">{settings.testata.nome_istituzione}</h1></f:then>
+                                        <f:else><div class="it-brand-title">{settings.testata.nome_istituzione}</div></f:else>
+                                    </f:if>
                                     <div class="it-brand-tagline d-none d-md-block">{settings.testata.tagline_istituzione}</div>
                                 </div>
                             </a>

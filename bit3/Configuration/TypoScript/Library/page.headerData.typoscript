@@ -35,6 +35,60 @@ page.headerData.20.value (
 </style>
 )
 
+[page["is_siteroot"] == 1]
+    page.headerData.30 = TEXT
+    page.headerData.30.value (
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "GovernmentOrganization",
+          "@id": "{$config.baseurl}/#organization",
+          "name": "Comune di Bibbona",
+          "url": "{$config.baseurl}/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "{$config.baseurl}/#logo",
+            "url": "{$config.baseurl}{$skin.path_logo}"
+          },
+          "telephone": "+39 0586 672111",
+          "faxNumber": "+39 0586 670363",
+          "email": "urp@comune.bibbona.li.it",
+          "taxID": "00286130497",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Piazza C. Colombo, 1",
+            "addressLocality": "Bibbona",
+            "addressRegion": "Toscana",
+            "postalCode": "57020",
+            "addressCountry": "IT"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Posta Elettronica Certificata",
+            "email": "comune.bibbona@pec.it"
+          },
+          "sameAs": [
+            "https://www.facebook.com/comune.dibibbona",
+            "https://www.instagram.com/comunebibbona/",
+            "https://www.youtube.com/channel/UCPV413Mqeb3LrWc7hPzHvzg",
+            "https://www.whatsapp.com/channel/0029VaGvDaeFcovyocWXVT2S"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "{$config.baseurl}/#website",
+          "name": "Comune di Bibbona",
+          "url": "{$config.baseurl}/",
+          "publisher": { "@id": "{$config.baseurl}/#organization" }
+        }
+      ]
+    }
+    </script>
+    )
+[END]
+
 page.footerData.10 = TEXT
 page.footerData.10.value(
 

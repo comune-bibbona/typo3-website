@@ -56,6 +56,17 @@ Le cache aggiuntive (page cache, ecc.) si puliscono dal backend TYPO3.
 - `typo3conf/sites/*/config.yaml` — configurazione di ambiente, gestita manualmente sui server
 - Asset statici già compilati in `bit3/Resources/Public/` — non c'è un build system, modificare i sorgenti se presenti
 
+## Sitemap XML
+
+File: `bit3/Configuration/TypoScript/Library/CoreExtensions/seo.typoscript`.
+
+Oltre a `pages` e `news`, il sitemap espone 6 sotto-sitemap per record news filtrati per cartella (e, per due di esse, per categoria): `finanza-progetto`, `avvisi-pubblici`, `bandi-gara`, `avvisi-aggiudicazione`, `bandi-avvisi`, `risultati-bandi`. Tutte usano `GeorgRinger\News\Seo\NewsXmlSitemapDataProvider`, stesso meccanismo del blocco `news`.
+
+- I nomi delle sotto-sitemap sono il parametro `?sitemap=<nome>` e sono **immutabili dopo il primo deploy** (rinominarli crea una sitemap nuova in Search Console e lascia quella vecchia in errore).
+- Nessun pid/pageId/categoria è hardcodato: le costanti vivono in `bit3/Configuration/TypoScript/constants.typoscript`, schema `containers.id_folder_<sezione>` (storage), `pages.id_<sezione>_detail` (pagina dettaglio), `categories.id_<nome>` (categoria). I valori di default nel repo sono quelli di **produzione**; lo **staging viene popolato manualmente** sui rispettivi ambienti (stesso principio dei `config.yaml` di sito).
+- `bandi-avvisi` e `risultati-bandi` condividono lo stesso storage (`id_folder_bandi_avvisi` / `id_folder_risultati_bandi`, stesso valore per costruzione) e si distinguono solo tramite `additionalWhere` su `sys_category_record_mm` (categoria "bandi" presente, categoria "risultati" assente/presente). Le query qualificano sempre `tablenames`/`fieldname`, perché la tabella MM è condivisa da più tabelle del sito.
+- `recursive` replica il valore del blocco `news` (attualmente `3`). Se i record stanno direttamente nelle cartelle storage (senza sottocartelle), un `recursive` alto può far comparire in una sezione i record di un'altra cartella sorella: verificare l'albero prima di modificarlo.
+
 ## Gruppi backend e ruoli utente
 
 Definiti nel README principale. I gruppi sono strutturati in:

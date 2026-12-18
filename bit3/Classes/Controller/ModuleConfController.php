@@ -71,7 +71,7 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
      * @return void
      * @throws DBALException
      */
-    protected function initializeAction() {
+    protected function initializeAction(): void {
 
         $pageId=(int)GeneralUtility::_GP('id');
 

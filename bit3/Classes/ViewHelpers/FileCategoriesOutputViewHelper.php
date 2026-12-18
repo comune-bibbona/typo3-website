@@ -35,7 +35,7 @@ class FileCategoriesOutputViewHelper extends AbstractViewHelper implements ViewH
 {
 	protected $escapeOutput = false;
 
-	public function initializeArguments()
+	public function initializeArguments(): void
 	{
 		$this->registerArgument('recUid', 'integer', 'record UID of the file resource (sys_file_reference)', true);
 		$this->registerArgument('parentUid', 'integer', 'record UID of the content element which include the resource', true);

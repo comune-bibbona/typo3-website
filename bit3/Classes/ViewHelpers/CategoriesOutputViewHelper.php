@@ -35,7 +35,7 @@ class CategoriesOutputViewHelper extends AbstractViewHelper implements ViewHelpe
 {
 	protected $escapeOutput = false;
 
-	public function initializeArguments()
+	public function initializeArguments(): void
 	{
 		$this->registerArgument('recUid', 'integer', 'record UID, e.g. of a content element', true);
 		$this->registerArgument('tableName', 'string', 'optional: table of records you want the categories returned for (default: tt_content)', false, 'tt_content');

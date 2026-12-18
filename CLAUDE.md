@@ -46,7 +46,7 @@ Le cache aggiuntive (page cache, ecc.) si puliscono dal backend TYPO3.
 
 - Seguire le **TYPO3 Coding Guidelines** (PSR-12 per PHP)
 - Rispettare le **linee guida AGID** sull'accessibilità (WCAG 2.1 AA)
-- PHP: namespace `Archimede\Bit3\`
+- PHP: namespace `Aip\Bit3\`
 - Template: Fluid (`.html`)
 - Configurazione: TypoScript (`.typoscript`) e YAML
 

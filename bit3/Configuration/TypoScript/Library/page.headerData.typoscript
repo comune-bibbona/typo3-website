@@ -19,8 +19,9 @@
     )
 [END]
 
-page.headerData.20 = TEXT
-page.headerData.20.value (
+page.headerData.20 = COA
+page.headerData.20.10 = TEXT
+page.headerData.20.10.value (
 
 <style>
     :root{
@@ -30,14 +31,21 @@ page.headerData.20.value (
         --lighten-primary-color: {$skin.lighten_primary_color};
         --lightest-primary-color: {$skin.lightest_primary_color};
         --bs-link-color: {$skin.primary_color};
-        --bg-logo: url('{$skin.path_logo}');
+        --bg-logo: url('
+)
+page.headerData.20.20 = IMG_RESOURCE
+page.headerData.20.20.file = {$skin.path_logo}
+page.headerData.20.30 = TEXT
+page.headerData.20.30.value (
+');
     }
 </style>
 )
 
 [page["is_siteroot"] == 1]
-    page.headerData.30 = TEXT
-    page.headerData.30.value (
+    page.headerData.30 = COA
+    page.headerData.30.10 = TEXT
+    page.headerData.30.10.value (
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -50,7 +58,13 @@ page.headerData.20.value (
           "logo": {
             "@type": "ImageObject",
             "@id": "{$config.baseurl}/#logo",
-            "url": "{$config.baseurl}{$skin.path_logo}"
+            "url": "{$config.baseurl}
+    )
+    page.headerData.30.20 = IMG_RESOURCE
+    page.headerData.30.20.file = {$skin.path_logo}
+    page.headerData.30.30 = TEXT
+    page.headerData.30.30.value (
+"
           },
           "telephone": "+39 0586 672111",
           "faxNumber": "+39 0586 670363",

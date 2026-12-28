@@ -9,6 +9,7 @@
 namespace Aip\Bit3\Domain\Repository;
 
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 class AbstractRepository extends \TYPO3\CMS\Extbase\Persistence\Repository
 {
@@ -21,9 +22,14 @@ class AbstractRepository extends \TYPO3\CMS\Extbase\Persistence\Repository
         $valueConstantsSysTemplate = $queryBuilder
             ->select('constants')
             ->from('sys_template')
-            ->add('where', 'root = 1 AND uid='.$templateUid)
-            ->execute()
-            ->fetchAll();
+            ->where(
+                $queryBuilder->expr()->and(
+                    $queryBuilder->expr()->eq('root', $queryBuilder->createNamedParameter(1, Connection::PARAM_INT)),
+                    $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($templateUid, Connection::PARAM_INT))
+                )
+            )
+            ->executeQuery()
+            ->fetchAllAssociative();
         if (!empty($valueConstantsSysTemplate[0]['constants'])){
             $vettConstants = preg_split('/\n|\r\n?/',$valueConstantsSysTemplate[0]['constants']);
             /*costruire il vettore del campo constants della tabella sys_template*/
@@ -44,9 +50,14 @@ class AbstractRepository extends \TYPO3\CMS\Extbase\Persistence\Repository
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('sys_template');
         $queryBuilder
             ->update('sys_template')
-            ->where('root = 1 AND uid='.$templateUid)
+            ->where(
+                $queryBuilder->expr()->and(
+                    $queryBuilder->expr()->eq('root', $queryBuilder->createNamedParameter(1, Connection::PARAM_INT)),
+                    $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($templateUid, Connection::PARAM_INT))
+                )
+            )
             ->set('constants', $valueConstants)
-            ->execute();
+            ->executeStatement();
     }
 
 
@@ -63,9 +74,14 @@ class AbstractRepository extends \TYPO3\CMS\Extbase\Persistence\Repository
         $result = $queryBuilder
             ->select('uid')
             ->from('sys_template')
-            ->add('where', 'root = 1 AND pid='.$pageUid)
-            ->execute()
-            ->fetchAll();
+            ->where(
+                $queryBuilder->expr()->and(
+                    $queryBuilder->expr()->eq('root', $queryBuilder->createNamedParameter(1, Connection::PARAM_INT)),
+                    $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pageUid, Connection::PARAM_INT))
+                )
+            )
+            ->executeQuery()
+            ->fetchAllAssociative();
         if (!empty($result[0]['uid'])){
             return (int) $result[0]['uid'];
         } else {
@@ -82,9 +98,11 @@ class AbstractRepository extends \TYPO3\CMS\Extbase\Persistence\Repository
         $result = $queryBuilder
             ->select('pid')
             ->from('pages')
-            ->add('where', 'uid='.$pageUid)
-            ->execute()
-            ->fetchAll();
+            ->where(
+                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($pageUid, Connection::PARAM_INT))
+            )
+            ->executeQuery()
+            ->fetchAllAssociative();
         if (!empty($result[0]['pid'])){
             return (int) $result[0]['pid'];
         } else {

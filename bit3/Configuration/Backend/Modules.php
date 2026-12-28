@@ -3,7 +3,7 @@ return [
 	'Bit3' => [
 		'parent' => 'web',
 		'position' => ['after' => 'web_info'],
-		'access' => 'user,group',
+		'access' => 'user',
 		'workspaces' => 'live',
 		'iconIdentifier' => 'ext-bit3-module-icon',
 		'path' => '/module/web/bit3',

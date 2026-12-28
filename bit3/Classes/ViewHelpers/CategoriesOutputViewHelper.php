@@ -2,6 +2,7 @@
 namespace Aip\Bit3\ViewHelpers;
 
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\ViewHelper\ViewHelperInterface;
@@ -74,15 +75,15 @@ class CategoriesOutputViewHelper extends AbstractViewHelper implements ViewHelpe
 			$queryBuilder->expr()->eq('sys_category_record_mm.uid_local', $queryBuilder->quoteIdentifier('sys_category.uid'))
 		);
 		$queryBuilder->where(
-			$queryBuilder->expr()->eq('sys_category_record_mm.uid_foreign', $queryBuilder->createNamedParameter($recUid, \PDO::PARAM_INT)),
+			$queryBuilder->expr()->eq('sys_category_record_mm.uid_foreign', $queryBuilder->createNamedParameter($recUid, Connection::PARAM_INT)),
 			$queryBuilder->expr()->eq('sys_category_record_mm.tablenames', $queryBuilder->createNamedParameter($tableName))
 		);
 
-		$result = $queryBuilder->execute();
+		$result = $queryBuilder->executeQuery();
 		$res = [];
 		$returnString = '';
 		$i = 1;
-		while ($row = $result->fetch()) {
+		while ($row = $result->fetchAssociative()) {
 			$res[] = $row;
 			if ($fieldString !== null) {
 				if (isset($row[$fieldString])) {

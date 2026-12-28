@@ -3,9 +3,15 @@
       xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
 >
 
-<f:layout name="Default" />
+<f:layout name="Module" />
 
 <f:section name="Content">
+<div role="tabpanel">
+    <f:render partial="Menu" section="Main" arguments="{_all}" />
+    <div class="tab-content">
+        <div role="tabpanel" class="tab-pane active">
+            <div class="panel panel-tab">
+                <div class="panel-body">
     <div class="site-<f:translate key="bit3.module.buttons.configure" />tion">
         <h1><f:translate key="bit3.module.title" /></h1>
         <div class="alert alert-info alert-dismissible fade show mt-2 mb-2" role="alert">
@@ -46,5 +52,10 @@
             </div>
         </div>
     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 </f:section>
 </html>

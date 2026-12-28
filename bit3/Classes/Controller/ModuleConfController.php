@@ -8,13 +8,9 @@
  */
 
 namespace Aip\Bit3\Controller;
-use Doctrine\DBAL\DBALException;
 use Psr\Http\Message\ResponseInterface;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Aip\Bit3\Domain\Repository\AbstractRepository;
-use TYPO3\CMS\Extbase\Configuration\BackendConfigurationManager;
 use TYPO3\CMS\Core\Localization\LanguageService;
-use TYPO3\CMS\Backend\Attribute\Controller;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
@@ -47,21 +43,6 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
     }
 
     /**
-     * @var \Aip\Bit3\Domain\Repository\AbstractRepository
-     *
-     */
-    protected $backendConfigurationManager = NULL;
-
-    /**
-     * @param BackendConfigurationManager $backendConfigurationManager
-     * @return void
-     */
-    public function injectBackendConfigurationManager(BackendConfigurationManager $backendConfigurationManager)
-    {
-        $this->backendConfigurationManager = $backendConfigurationManager;
-    }
-
-    /**
      * @var int
      *
      */
@@ -69,11 +50,10 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
 
     /**
      * @return void
-     * @throws DBALException
      */
     protected function initializeAction(): void {
 
-        $pageId=(int)GeneralUtility::_GP('id');
+        $pageId = (int)($this->request->getParsedBody()['id'] ?? $this->request->getQueryParams()['id'] ?? 0);
 
         if(!$pageId){
              throw new \Exception("Nessun template typoscript trovato, non è possibile configurare il sito, selezionare nell'albero pagine a sinistra la root page del sito che si vuole configurare.");
@@ -87,11 +67,10 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
      * @return void
      */
     public function indexAction(): ResponseInterface {
-		$this->view->assign('action', 'index');
 		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-		// Adding title, menus, buttons, etc. using $moduleTemplate ...
-		$moduleTemplate->setContent($this->view->render());
-		return $this->htmlResponse($moduleTemplate->renderContent());
+		$moduleTemplate->assign('action', 'index');
+
+		return $moduleTemplate->renderResponse('ModuleConf/Index');
 	}
 
 
@@ -100,19 +79,17 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
      * @return void
      */
     public function skinAction(): ResponseInterface {
-		$this->view->assign('action', 'skin');
+		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+		$moduleTemplate->assign('action', 'skin');
 
 		$vettSkinConf = $this->abstractRepository->findConstantsSysTemplate($this->templateUid);
 
 		$vettSkinConf = $this->populateForm('header', $vettSkinConf);
 		$vettSkinConf = $this->populateForm('skin', $vettSkinConf);
 
-		$this->view->assign('vettSkinConf',$vettSkinConf);
+		$moduleTemplate->assign('vettSkinConf',$vettSkinConf);
 
-		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-		// Adding title, menus, buttons, etc. using $moduleTemplate ...
-		$moduleTemplate->setContent($this->view->render());
-		return $this->htmlResponse($moduleTemplate->renderContent());
+		return $moduleTemplate->renderResponse('ModuleConf/Skin');
     }
 
 	/**
@@ -145,19 +122,17 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
      * @return void
      */
     public function contattiAction(): ResponseInterface {
-		$this->view->assign('action', 'contatti');
+		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+		$moduleTemplate->assign('action', 'contatti');
 
 		$vettContattiConf = $this->abstractRepository->findConstantsSysTemplate($this->templateUid);
 
         $vettContattiConf = $this->populateForm('contacts', $vettContattiConf);
         $vettContattiConf = $this->populateForm('copyrights', $vettContattiConf);
 
-        $this->view->assign('vettContattiConf',$vettContattiConf);
+        $moduleTemplate->assign('vettContattiConf',$vettContattiConf);
 
-		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-		// Adding title, menus, buttons, etc. using $moduleTemplate ...
-		$moduleTemplate->setContent($this->view->render());
-		return $this->htmlResponse($moduleTemplate->renderContent());
+		return $moduleTemplate->renderResponse('ModuleConf/Contatti');
     }
 
     /**
@@ -204,18 +179,16 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
      * @return void
      */
     public function cookiesAction(): ResponseInterface {
-		$this->view->assign('action', 'cookies');
+		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+		$moduleTemplate->assign('action', 'cookies');
 
 		$vettCookiesConf = $this->abstractRepository->findConstantsSysTemplate($this->templateUid);
 
         $vettCookiesConf = $this->populateForm('cookies', $vettCookiesConf);
 
-        $this->view->assign('vettCookiesConf',$vettCookiesConf);
+        $moduleTemplate->assign('vettCookiesConf',$vettCookiesConf);
 
-		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-		// Adding title, menus, buttons, etc. using $moduleTemplate ...
-		$moduleTemplate->setContent($this->view->render());
-		return $this->htmlResponse($moduleTemplate->renderContent());
+		return $moduleTemplate->renderResponse('ModuleConf/Cookies');
     }
 
     /**
@@ -244,7 +217,8 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
      * @return void
      */
     public function pageAction(): ResponseInterface {
-		$this->view->assign('action', 'page');
+		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+		$moduleTemplate->assign('action', 'page');
 
 		$vettPageConf = $this->abstractRepository->findConstantsSysTemplate($this->templateUid);
 
@@ -254,12 +228,9 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
 
 		$vettPageConf = $this->populateForm('category', $vettPageConf);
 
-		$this->view->assign('vettPageConf',$vettPageConf);
+		$moduleTemplate->assign('vettPageConf',$vettPageConf);
 
-		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-		// Adding title, menus, buttons, etc. using $moduleTemplate ...
-		$moduleTemplate->setContent($this->view->render());
-		return $this->htmlResponse($moduleTemplate->renderContent());
+		return $moduleTemplate->renderResponse('ModuleConf/Page');
     }
 
     /**
@@ -371,18 +342,16 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
 	 * @return void
 	 */
 	public function serviziAction(): ResponseInterface {
-		$this->view->assign('action', 'servizi');
+		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+		$moduleTemplate->assign('action', 'servizi');
 
 		$vettServiziConf = $this->abstractRepository->findConstantsSysTemplate($this->templateUid);
 
 		$vettServiziConf = $this->populateForm('servizi', $vettServiziConf);
 
-		$this->view->assign('vettServiziConf',$vettServiziConf);
+		$moduleTemplate->assign('vettServiziConf',$vettServiziConf);
 
-		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-		// Adding title, menus, buttons, etc. using $moduleTemplate ...
-		$moduleTemplate->setContent($this->view->render());
-		return $this->htmlResponse($moduleTemplate->renderContent());
+		return $moduleTemplate->renderResponse('ModuleConf/Servizi');
 	}
 
 	/**
@@ -434,18 +403,16 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
      * @return void
      */
     public function socialAction(): ResponseInterface {
-		$this->view->assign('action', 'social');
+		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+		$moduleTemplate->assign('action', 'social');
 
         $vettSocialConf = $this->abstractRepository->findConstantsSysTemplate($this->templateUid);
 
         $vettSocialConf = $this->populateForm('social', $vettSocialConf);
 
-        $this->view->assign('vettSocialConf',$vettSocialConf);
+        $moduleTemplate->assign('vettSocialConf',$vettSocialConf);
 
-		$moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-		// Adding title, menus, buttons, etc. using $moduleTemplate ...
-		$moduleTemplate->setContent($this->view->render());
-		return $this->htmlResponse($moduleTemplate->renderContent());
+		return $moduleTemplate->renderResponse('ModuleConf/Social');
     }
 
     /**
@@ -482,7 +449,6 @@ class ModuleConfController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
      *
      * @param int $
      * @return void
-     * @throws DBALException
      */
     protected function setSysTemplateUid(int $pageId): void{
 

@@ -6,6 +6,8 @@
  * Time: 09:44
  */
 
+use TYPO3\CMS\Core\Resource\FileType;
+
 defined('TYPO3') or die();
 
 $ll = 'LLL:EXT:bit3/Resources/Private/Language/locallang_db.xlf:';
@@ -51,7 +53,7 @@ $GLOBALS['TCA']['tt_content']['types']['bit3_card'] = array(
 				'autoSizeMax' => true,
 				'overrideChildTca' => [
 					'types' => [
-						\TYPO3\CMS\Core\Resource\File::FILETYPE_IMAGE => [
+						FileType::IMAGE->value => [
 							'showitem' => '
 								--palette--;LLL:EXT:core/Resources/Private/Language/locallang_tca.xlf:sys_file_reference.imageoverlayPalette;imageTramePalette,
 								--palette--;;imageoverlayPalette,

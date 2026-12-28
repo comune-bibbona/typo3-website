@@ -2,6 +2,7 @@
 namespace Aip\Bit3\ViewHelpers;
 
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\ViewHelper\ViewHelperInterface;
@@ -79,15 +80,15 @@ class FileCategoriesOutputViewHelper extends AbstractViewHelper implements ViewH
 			$queryBuilder->expr()->eq('scrmm.uid_local', 'sc.uid')
 		);
 		$queryBuilder->where(
-			$queryBuilder->expr()->eq('sys_file_reference.uid_local', $queryBuilder->createNamedParameter($recUid, \PDO::PARAM_INT)),
-			$queryBuilder->expr()->eq('sys_file_reference.uid_foreign', $queryBuilder->createNamedParameter($parentUid, \PDO::PARAM_INT)),
+			$queryBuilder->expr()->eq('sys_file_reference.uid_local', $queryBuilder->createNamedParameter($recUid, Connection::PARAM_INT)),
+			$queryBuilder->expr()->eq('sys_file_reference.uid_foreign', $queryBuilder->createNamedParameter($parentUid, Connection::PARAM_INT)),
 			$queryBuilder->expr()->eq('scrmm.tablenames', $queryBuilder->createNamedParameter($tableName))
 		);
 
-		$result = $queryBuilder->execute();
+		$result = $queryBuilder->executeQuery();
 		$res = [];
 		$i = 1;
-		while ($row = $result->fetch()) {
+		while ($row = $result->fetchAssociative()) {
 			$res[] = $row;
 			$i++;
 		}

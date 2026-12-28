@@ -9,8 +9,8 @@ config.htmlTag_setParams = lang="it" dir="ltr" class="no-js"
 
 page.shortcutIcon = {$skin.favicon}
 
-<INCLUDE_TYPOSCRIPT: source="DIR:EXT:bit3/Configuration/TypoScript/Library/" extensions="typoscript">
-<INCLUDE_TYPOSCRIPT: source="DIR:EXT:bit3/Configuration/TypoScript/Library/Backend/" extensions="typoscript">
-<INCLUDE_TYPOSCRIPT: source="DIR:EXT:bit3/Configuration/TypoScript/Library/CoreExtensions/" extensions="typoscript">
-<INCLUDE_TYPOSCRIPT: source="DIR:EXT:bit3/Configuration/TypoScript/Library/Extensions/" extensions="typoscript">
-<INCLUDE_TYPOSCRIPT: source="DIR:EXT:bit3/Configuration/TypoScript/Library/Contents/" extensions="typoscript">
+@import 'EXT:bit3/Configuration/TypoScript/Library/*.typoscript'
+@import 'EXT:bit3/Configuration/TypoScript/Library/Backend/*.typoscript'
+@import 'EXT:bit3/Configuration/TypoScript/Library/CoreExtensions/*.typoscript'
+@import 'EXT:bit3/Configuration/TypoScript/Library/Extensions/*.typoscript'
+@import 'EXT:bit3/Configuration/TypoScript/Library/Contents/*.typoscript'

@@ -27,13 +27,4 @@
 	die ('Access denied.');
 }
 
-# TCA configuration
-$boot = function () {
-	foreach (['child_item','timeline_item'] as $table) {
-		\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr('tx_bit3_'.$table,'EXT:bit3/Resources/Private/Language/locallang_db.xlf');
-		\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::allowTableOnStandardPages('tx_bit3_'.$table);
-	}
-};
-$boot();
-unset($boot);
 ?>

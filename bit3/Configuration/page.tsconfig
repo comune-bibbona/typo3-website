@@ -1,0 +1,8 @@
+# Page TSconfig di EXT:bit3, caricato in automatico dal Core (Configuration/page.tsconfig).
+# Sostituisce ExtensionManagementUtility::addPageTSConfig() + <INCLUDE_TYPOSCRIPT: source="DIR:...">, rimossi in TYPO3 14.
+# L'@import con wildcard vale solo per i nomi file di UNA directory (non ricorsivo): un import per cartella.
+
+@import 'EXT:bit3/Configuration/TSconfig/*.tsconfig'
+@import 'EXT:bit3/Configuration/TSconfig/Contents/*.tsconfig'
+@import 'EXT:bit3/Configuration/TSconfig/Page/*.tsconfig'
+@import 'EXT:bit3/Configuration/TSconfig/ext/*.tsconfig'
